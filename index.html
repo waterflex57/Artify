@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artify - AI Art Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Artify</h1>
+            <p class="subtitle">Create stunning AI art with multiple styles</p>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <main>
+            <div class="generator-section">
+                <div class="prompt-container">
+                    <label for="promptInput">Enter your prompt:</label>
+                    <textarea 
+                        id="promptInput" 
+                        placeholder="Describe the art you want to create... e.g., 'A serene landscape with mountains and a lake at sunset'"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="style-selector">
+                    <label>Choose an art style:</label>
+                    <div class="style-buttons">
+                        <button class="style-btn active" data-style="watercolor">Watercolor</button>
+                        <button class="style-btn" data-style="oil pastel">Oil Pastel</button>
+                        <button class="style-btn" data-style="pencil">Pencil</button>
+                        <button class="style-btn" data-style="anime">Anime</button>
+                        <button class="style-btn" data-style="digital">Digital</button>
+                        <button class="style-btn" data-style="mesh">Mesh</button>
+                    </div>
+                </div>
+
+                <div class="mood-selector">
+                    <label>Choose a mood:</label>
+                    <div class="mood-buttons">
+                        <button class="mood-btn" data-mood="happy">😊 Happy</button>
+                        <button class="mood-btn" data-mood="calm">😌 Calm</button>
+                        <button class="mood-btn" data-mood="energetic">⚡ Energetic</button>
+                        <button class="mood-btn" data-mood="mysterious">🌙 Mysterious</button>
+                        <button class="mood-btn" data-mood="melancholic">😢 Melancholic</button>
+                        <button class="mood-btn" data-mood="vibrant">🌈 Vibrant</button>
+                        <button class="mood-btn" data-mood="serene">🌊 Serene</button>
+                        <button class="mood-btn" data-mood="dramatic">🎭 Dramatic</button>
+                    </div>
+                </div>
+
+                <div class="color-settings">
+                    <div class="color-picker-section">
+                        <label for="colorPicker">Primary Color:</label>
+                        <div class="color-picker-container">
+                            <input type="color" id="colorPicker" value="#6366f1">
+                            <input type="text" id="colorHex" value="#6366f1" placeholder="#000000">
+                            <button id="clearColorBtn" class="clear-btn">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="gradient-section">
+                        <label>Gradient Colors (optional):</label>
+                        <div id="gradientColors" class="gradient-colors">
+                            <div class="gradient-color-item">
+                                <input type="color" class="gradient-color-picker" value="#6366f1">
+                                <button class="remove-gradient-btn">×</button>
+                            </div>
+                            <div class="gradient-color-item">
+                                <input type="color" class="gradient-color-picker" value="#a855f7">
+                                <button class="remove-gradient-btn">×</button>
+                            </div>
+                        </div>
+                        <button id="addGradientColorBtn" class="add-gradient-btn">+ Add Color</button>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">Generate Art</span>
+                    <span class="btn-loader" style="display: none;">⏳ Generating...</span>
+                </button>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-container">
+                    <div class="result-image-container">
+                        <img id="generatedImage" src="" alt="Generated art">
+                        <div class="image-actions">
+                            <button id="downloadBtn" class="action-btn">💾 Download</button>
+                            <button id="shareBtn" class="action-btn">🔗 Share</button>
+                            <button id="saveToGalleryBtn" class="action-btn">⭐ Save to Gallery</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h3>💬 Refine Your Art</h3>
+                            <p class="chat-subtitle">Chat with AI to update your artwork</p>
+                        </div>
+                        <div id="chatMessages" class="chat-messages"></div>
+                        <div class="chat-input-container">
+                            <input 
+                                type="text" 
+                                id="chatInput" 
+                                placeholder="Ask to change colors, add details, modify style..."
+                                class="chat-input"
+                            >
+                            <button id="sendChatBtn" class="chat-send-btn">Send</button>
+                        </div>
+                        <button id="applyChangesBtn" class="apply-changes-btn" style="display: none;">
+                            ✨ Apply Changes & Regenerate
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+                <h2>Gallery</h2>
+                <div id="gallery" class="gallery-grid">
+                    <p class="empty-gallery">No art in gallery yet. Generate some art to get started!</p>
+                </div>
+            </div>
+        </main>
+
+        <div id="loadingModal" class="loading-modal" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <h2>Creating Your Art...</h2>
+                <p class="loading-text">This may take a few moments</p>
+                <div class="loading-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="shareModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Share Your Art</h2>
+                <div class="share-options">
+                    <input type="text" id="shareUrl" readonly>
+                    <button id="copyUrlBtn" class="action-btn">📋 Copy Link</button>
+                    <div class="social-share">
+                        <button id="shareTwitter" class="social-btn">🐦 Twitter</button>
+                        <button id="shareFacebook" class="social-btn">📘 Facebook</button>
+                        <button id="shareWhatsApp" class="social-btn">💬 WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
